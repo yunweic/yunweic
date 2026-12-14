@@ -1,28 +1,29 @@
-### Hi, I'm Yun-Wei Chang 👋
+## Yun-Wei Chang
 
-Backend software engineer in New York with **13 years of experience**, most recently six years at Seismic designing and owning **REST APIs and Kafka-based event-driven services in C#/.NET** for a SaaS platform used by 200+ companies.
+Backend software engineer in New York, working mainly in C#/.NET. For the past six years I designed and ran REST APIs and Kafka-based event-driven services for a SaaS platform. The repositories below are personal projects that show how I approach design problems outside of that work.
 
-I like turning product needs into clean API and data-model designs, then running those services in production: Kubernetes, CI/CD, monitoring, on-call.
+### Selected projects
 
-**What I've worked on**
-- Public and backend-for-frontend REST APIs, plus their data models and design docs
-- Kafka workflows: public events (~100k messages/day) feeding a Webhooks service, notifications, batch-operation workers
-- API performance: trimming expensive nested lookups on list endpoints to cut payloads by ~50% and meet P95 SLOs under 1s
-- Deploying with GitHub Actions + ArgoCD to Kubernetes across dev / QA / UAT / production
-- Upgrading services from .NET 8 to .NET 10 with AI-assisted tooling (Claude Code, GitHub Copilot)
+#### [bluesky-engagement-aggregator](https://github.com/yunweic/bluesky-engagement-aggregator)
 
-**Stack:** C# · .NET · Python · SQL · PostgreSQL · Snowflake · Kafka · GraphQL · Kubernetes · ArgoCD · GitHub Actions · New Relic · Elasticsearch
+Reads Bluesky's live stream of likes and reposts and keeps per-post engagement counts for accounts with more than 100k followers.
+- Resumes from a stored cursor after a restart. Replayed events and unlikes are matched by stored engagement keys, so reprocessing never double-counts.
+- A bounded channel between the WebSocket reader and a batched, single-transaction writer gives backpressure.
+- REST API with keyset pagination, plus GraphQL with live subscriptions driven by Postgres LISTEN/NOTIFY.
 
-### Featured projects
+<sub>.NET · PostgreSQL · GraphQL · WebSocket</sub>
 
-| Project | What it is |
-|---|---|
-| [bluesky-engagement-aggregator](https://github.com/yunweic/bluesky-engagement-aggregator) | Streams Bluesky likes and reposts from Jetstream, keeps engagement on posts by 100k+ follower accounts, and aggregates counts in Postgres. Resumable ingestion, batched idempotent writes, and a REST + GraphQL API with live subscriptions via Postgres LISTEN/NOTIFY (.NET). |
-| [fgc-match-history](https://github.com/yunweic/fgc-match-history) | *In progress.* Head-to-head match history for fighting game tournament players, built on start.gg data: type two player names and see who won and where (ASP.NET Core, EF Core, PostgreSQL). |
+#### [fgc-match-history](https://github.com/yunweic/fgc-match-history) (in progress)
 
-### Elsewhere
+Head-to-head records for fighting game tournament players, built on start.gg data, for a commentator who has thirty seconds before a match starts.
+- start.gg IDs are the primary keys, so ingestion is an idempotent upsert that can be safely re-run.
+- Each matchup is stored as an ordered pair enforced by a check constraint, so a head-to-head is a single index lookup.
+- A trigram index lets player search match partial names and typos.
 
-- 🎓 M.S. and B.S. in Computer Engineering, University of Illinois Urbana-Champaign
-- 🌐 English · Chinese
-- 💼 Open to senior backend engineering roles, in New York or remote
-- 📫 [LinkedIn](https://www.linkedin.com/in/yun-wei-chang-89635a58) · [yunweic0430@gmail.com](mailto:yunweic0430@gmail.com)
+<sub>ASP.NET Core · EF Core · PostgreSQL</sub>
+
+### Contact
+
+Open to senior backend engineering roles in New York or remote.
+
+[LinkedIn](https://www.linkedin.com/in/yun-wei-chang-89635a58) · [yunweic0430@gmail.com](mailto:yunweic0430@gmail.com)
