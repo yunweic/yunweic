@@ -1,6 +1,6 @@
 ## Yun-Wei Chang
 
-Backend software engineer in New York, working mainly in C#/.NET. For the past six years I designed and ran REST APIs and Kafka-based event-driven services for a SaaS platform. The repositories below are personal projects that show how I approach design problems outside of that work.
+Backend software engineer in New York, working mainly in C#/.NET and Python. For the past six years I designed and ran REST APIs and Kafka-based event-driven services for a SaaS platform. The repositories below are personal projects that show how I approach design problems outside of that work.
 
 ### Selected projects
 
